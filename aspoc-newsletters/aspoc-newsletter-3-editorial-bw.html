@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASPOC Lab — Proposta di collaborazione · No. 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #EBEBEB;
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      color: #0E0E0E;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 600px; margin: 40px auto; background: #fff; }
+
+    /* ─── HEADER ─── */
+    .hd {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #0E0E0E;
+    }
+    .hd-logo {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0E0E0E;
+    }
+    .hd-logo span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #EB4700;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+    .hd-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .hd-meta {
+      font-size: 10px;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+    .hd-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0E0E0E;
+      line-height: 1;
+    }
+    .hd-num sup {
+      font-size: 10px;
+      font-weight: 600;
+      vertical-align: super;
+      letter-spacing: 0;
+      color: #EB4700;
+    }
+
+    /* ─── DISPLAY HERO ─── */
+    .hero {
+      padding: 48px 28px 0;
+    }
+    .hero-overline {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    .hero-display {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: #0E0E0E;
+    }
+    .hero-display .accent { color: #EB4700; }
+    .hero-display .light {
+      font-weight: 300;
+      color: #AAAAAA;
+    }
+
+    /* ─── RULE BAND ─── */
+    .rule-band {
+      margin: 28px 28px 0;
+      padding: 16px 0;
+      border-top: 1.5px solid #0E0E0E;
+      border-bottom: 1.5px solid #0E0E0E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rule-band-from {
+      font-size: 11px;
+      font-weight: 500;
+      color: #444;
+      letter-spacing: 0.02em;
+    }
+    .rule-band-from strong {
+      font-weight: 700;
+      color: #0E0E0E;
+    }
+    .rule-band-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #0E0E0E;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    /* ─── INTRO TEXT ─── */
+    .intro {
+      padding: 32px 28px;
+    }
+    .intro p {
+      font-size: 15px;
+      line-height: 1.78;
+      color: #1A1A1A;
+    }
+    .intro p + p { margin-top: 16px; }
+    .intro strong { font-weight: 700; }
+
+    /* ─── DIVIDER LINE ─── */
+    .divider {
+      margin: 0 28px;
+      height: 1px;
+      background: #E0E0E0;
+    }
+
+    /* ─── STATS — editorial numbered list ─── */
+    .stats {
+      padding: 0 28px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #E8E8E8;
+    }
+    .stat-row:first-child { border-top: none; }
+    .stat-n {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0E0E0E;
+      line-height: 1;
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+    .stat-n .unit {
+      font-size: 16px;
+      font-weight: 500;
+      color: #AAAAAA;
+      letter-spacing: 0;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      line-height: 1.5;
+    }
+    .stat-label strong {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0E0E0E;
+      margin-bottom: 2px;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-hd {
+      padding: 36px 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-hd-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0E0E0E;
+    }
+    .section-hd-line {
+      flex: 1;
+      height: 1px;
+      background: #0E0E0E;
+      margin: 0 16px;
+    }
+    .section-hd-count {
+      font-size: 10px;
+      font-weight: 600;
+      color: #888;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── PROGRAM ROWS — editorial ─── */
+    .programs { padding: 0 28px; }
+    .prog {
+      padding: 22px 0 22px 20px;
+      border-bottom: 1px solid #E0E0E0;
+      border-left: 3px solid #0E0E0E;
+      margin-bottom: 12px;
+    }
+    .prog:last-child { margin-bottom: 0; }
+    .prog-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .prog-idx {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #EB4700;
+    }
+    .prog-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0E0E0E;
+    }
+    .prog-body {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #555;
+    }
+    .prog-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .prog-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #0E0E0E;
+      border: 1.5px solid #D0D0D0;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    /* ─── PARTNER STRIP ─── */
+    .partner-strip {
+      margin: 28px 28px 0;
+      padding: 16px 0;
+      border-top: 1px solid #E0E0E0;
+      border-bottom: 1px solid #E0E0E0;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .partner-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+    .partner-item {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      margin-right: 4px;
+    }
+    .partner-sep {
+      color: #CCC;
+      margin-right: 4px;
+      font-size: 12px;
+    }
+
+    /* ─── CLOSING TEXT ─── */
+    .closing {
+      padding: 28px 28px 0;
+    }
+    .closing p {
+      font-size: 14px;
+      line-height: 1.78;
+      color: #333;
+      font-style: italic;
+    }
+
+    /* ─── CTA BLOCK ─── */
+    .cta {
+      padding: 36px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-headline {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #0E0E0E;
+      flex: 1;
+      min-width: 200px;
+    }
+    .cta-headline em {
+      font-style: normal;
+      color: #EB4700;
+    }
+    .cta-btn {
+      display: inline-block;
+      font-family: 'Onest', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #0E0E0E;
+      padding: 13px 24px;
+      border-radius: 16px 4px 16px 4px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    /* ─── SIGNATURE ─── */
+    .sig {
+      padding: 0 28px 28px;
+    }
+    .sig-inner {
+      padding: 20px 0 0;
+      border-top: 1px solid #E0E0E0;
+    }
+    .sig p { font-size: 13px; color: #444; line-height: 1.7; }
+    .sig-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0E0E0E;
+      letter-spacing: -0.01em;
+      display: block;
+      margin-top: 8px;
+    }
+    .sig-role {
+      font-size: 11px;
+      color: #888;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* ─── EDITORIAL NOTE ─── */
+    .ed-note {
+      padding: 16px 28px;
+      background: #F7F7F7;
+      border-top: 1px solid #E8E8E8;
+    }
+    .ed-note p {
+      font-size: 11px;
+      line-height: 1.7;
+      color: #999;
+      font-style: italic;
+    }
+    .ed-note strong { font-style: normal; color: #777; font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      border-top: 1.5px solid #0E0E0E;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .footer-logo {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0E0E0E;
+    }
+    .footer-addr {
+      font-size: 10px;
+      color: #AAAAAA;
+      font-weight: 400;
+    }
+    .footer-right {
+      text-align: right;
+    }
+    .footer-links a {
+      font-size: 11px;
+      font-weight: 600;
+      color: #EB4700;
+      text-decoration: none;
+      margin-left: 14px;
+    }
+    .footer-edition {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: #EBEBEB;
+      text-align: right;
+      line-height: 1;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div class="hd-logo">
+      ASPOC Lab ETS<span></span>
+    </div>
+    <div class="hd-right">
+      <div class="hd-meta">Lecco · 2026</div>
+      <div class="hd-num">No.<sup>01</sup></div>
+    </div>
+  </div>
+
+  <!-- HERO DISPLAY -->
+  <div class="hero">
+    <div class="hero-overline">Proposta di collaborazione — Tirocini &amp; Ricerca</div>
+    <div class="hero-display">
+      <span class="light">Per</span> i<br>
+      suoi<br>
+      <span class="accent">studenti</span><span class="light">.</span>
+    </div>
+  </div>
+
+  <!-- RULE BAND -->
+  <div class="rule-band">
+    <div class="rule-band-from">Da: <strong>info@aspoc.it — ASPOC Lab ETS</strong></div>
+    <div class="rule-band-tag">Partnership Accademica</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>Gentile <strong>[Nome]</strong>,</p>
+    <p>Le scrivo da ASPOC Lab ETS, associazione attiva dal <strong>2004</strong> nella provincia di Lecco nel campo della disabilità cognitiva e dell'inclusione. Siamo una comunità di circa 200 persone — famiglie, educatori, professionisti — e collaboriamo stabilmente con alcune delle principali università lombarde.</p>
+    <p>Il motivo di questo contatto è esplorare una <strong>collaborazione strutturata</strong> con il suo corso di laurea per l'accoglienza di studenti tirocinanti e, dove possibile, per attività di ricerca applicata.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-row">
+      <div class="stat-n">200<span class="unit">+</span></div>
+      <div class="stat-label">
+        <strong>Persone nella comunità</strong>
+        famiglie, educatori e professionisti attivi
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-n">1.400<span class="unit"> h</span></div>
+      <div class="stat-label">
+        <strong>Ore annuali di attività</strong>
+        supervisione psicologica e metodo scientifico
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-n">4<span class="unit"> uni</span></div>
+      <div class="stat-label">
+        <strong>Partner universitari consolidati</strong>
+        Cattolica · Besta · Bicocca · PoliMi Lecco
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION HEADER: Programmi -->
+  <div class="section-hd">
+    <span class="section-hd-title">I nostri programmi</span>
+    <span class="section-hd-line"></span>
+    <span class="section-hd-count">02 attivi</span>
+  </div>
+
+  <!-- PROGRAMS -->
+  <div class="programs">
+    <div class="prog">
+      <div class="prog-header">
+        <span class="prog-idx">01 —</span>
+        <span class="prog-title">ASPOCOLLEGE</span>
+      </div>
+      <p class="prog-body">Un percorso universitario parallelo per persone con disabilità cognitiva. Metodo scientifico basato su Feuerstein e ICF, supervisione psicologica diretta, rete istituzionale con sanità, scuole e imprese.</p>
+      <div class="prog-pills">
+        <span class="prog-pill">Feuerstein</span>
+        <span class="prog-pill">ICF</span>
+        <span class="prog-pill">Supervisione psicologica</span>
+        <span class="prog-pill">Tirocini strutturati</span>
+      </div>
+    </div>
+    <div class="prog">
+      <div class="prog-header">
+        <span class="prog-idx">02 —</span>
+        <span class="prog-title">Autonomia Inclusiva</span>
+      </div>
+      <p class="prog-body">Percorsi personalizzati verso l'autonomia abitativa, lavorativa e sociale. Rete consolidata con sanità e imprese del territorio. Project work applicato su commessa reale.</p>
+      <div class="prog-pills">
+        <span class="prog-pill">Project work</span>
+        <span class="prog-pill">Rete sanità</span>
+        <span class="prog-pill">Imprese locali</span>
+        <span class="prog-pill">Setting ecologico</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNER STRIP -->
+  <div class="partner-strip">
+    <span class="partner-label">Con</span>
+    <span class="partner-item">Università Cattolica</span><span class="partner-sep">·</span>
+    <span class="partner-item">Istituto Besta</span><span class="partner-sep">·</span>
+    <span class="partner-item">Milano Bicocca</span><span class="partner-sep">·</span>
+    <span class="partner-item">PoliMi Lecco</span>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <p>I percorsi sono calibrabili sul suo corso di laurea: <em>Lab Care per Infermieristica</em>, <em>supervisione ICF per Psicologia</em>, <em>project work per Design</em> — e molto altro su richiesta.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-headline">
+      20 minuti.<br>
+      <em>Basta una chiamata.</em>
+    </div>
+    <a href="mailto:info@aspoc.it?subject=Collaborazione%20tirocini%20ASPOC" class="cta-btn">Scriviamo →</a>
+  </div>
+
+  <!-- SIGNATURE -->
+  <div class="sig">
+    <div class="sig-inner">
+      <p>Cordiali saluti,</p>
+      <span class="sig-name">[Nome referente ASPOC]</span>
+      <span class="sig-role">Responsabile Partnership Accademiche — ASPOC Lab ETS</span>
+    </div>
+  </div>
+
+  <!-- EDITORIAL NOTE -->
+  <div class="ed-note">
+    <p><strong>Nota redazionale:</strong> Allegare la one-pager ASPOC e il link alla landing. Personalizzare il paragrafo dei programmi con il laboratorio più coerente con il corso (es. <em>Lab Care per Infermieristica</em>, <em>ICF per Psicologia</em>, <em>project work per Design</em>).</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-logo">ASPOC Lab ETS</div>
+      <div class="footer-addr">Via Balicco 1, 23900 Lecco · info@aspoc.it</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="mailto:info@aspoc.it">Email</a>
+        <a href="https://aspoc.it/collabora">aspoc.it/collabora</a>
+      </div>
+      <div class="footer-edition">.01</div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASPOC Lab ETS — Newsletter Proposals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Onest', system-ui, sans-serif;
+      background: #F1F1F1;
+      color: #141414;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    header {
+      background: #141414;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .logo span { color: #EB4700; }
+    .header-meta {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* HERO */
+    .page-hero {
+      background: #EB4700;
+      padding: 64px 40px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+    .page-hero-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+    }
+    .page-hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .page-hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* GRID */
+    .grid-section {
+      padding: 48px 40px 80px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .grid-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .grid-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #D4D4D4;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border-radius: 16px 5px 16px 5px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s cubic-bezier(.2,.7,.3,1), box-shadow 0.25s cubic-bezier(.2,.7,.3,1);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+    }
+    .card-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .card-thumb-num {
+      font-size: 120px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      opacity: 0.08;
+      color: #fff;
+      position: absolute;
+      bottom: -20px;
+      right: -8px;
+      pointer-events: none;
+    }
+    .card-thumb-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+    .card-thumb-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #fff;
+      padding: 0 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Card color variants */
+    .card-1 .card-thumb { background: #EB4700; }
+    .card-2 .card-thumb { background: #F5F0E8; }
+    .card-2 .card-thumb-title { color: #141414; }
+    .card-2 .card-thumb-label { color: rgba(20,20,20,0.4); }
+    .card-2 .card-thumb-num { color: #141414; }
+    .card-3 .card-thumb { background: #141414; }
+    .card-4 .card-thumb { background: #3943B7; }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid #F1F1F1;
+    }
+    .card-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #141414;
+    }
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .card-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #888;
+      border: 1.5px solid #E0E0E0;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #EB4700;
+      margin-top: 8px;
+    }
+    .card-link::after { content: '→'; }
+
+    /* FOOTER */
+    footer {
+      background: #141414;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer .fl {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    footer .fl span { color: #EB4700; }
+    footer .fr {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      .page-hero { padding: 48px 20px 40px; }
+      .page-hero-title { font-size: 32px; }
+      .grid-section { padding: 32px 20px 60px; }
+      .cards { grid-template-columns: 1fr; }
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ASPOC<span> Lab ETS</span></div>
+    <div class="header-meta">Newsletter Proposals · 2026</div>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-eyebrow">Proposta di collaborazione — Partnership Accademica</div>
+    <div class="page-hero-title">4 proposte<br>di newsletter.</div>
+    <p class="page-hero-sub">Quattro stili per la newsletter di outreach verso coordinatori di tirocinio universitari. Clicca su una proposta per visualizzarla a schermo intero.</p>
+  </div>
+
+  <div class="grid-section">
+    <div class="grid-label">Seleziona una proposta</div>
+    <div class="cards">
+
+      <a href="aspoc-newsletter-1-brand.html" class="card card-1" target="_blank">
+        <div class="card-thumb">
+          <div class="card-thumb-label">No. 01</div>
+          <div class="card-thumb-title">Brand<br>Native</div>
+          <div class="card-thumb-num">1</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Brand Native</div>
+          <p class="card-desc">Sistema di design ASPOC applicato fedelmente: arancio dominante, card tratteggiate, radius asimmetrici, stats e programmi in griglia.</p>
+          <div class="card-tags">
+            <span class="card-tag">Istituzionale</span>
+            <span class="card-tag">Grid</span>
+            <span class="card-tag">Orange-first</span>
+          </div>
+          <span class="card-link">Apri</span>
+        </div>
+      </a>
+
+      <a href="aspoc-newsletter-2-editorial.html" class="card card-2" target="_blank">
+        <div class="card-thumb">
+          <div class="card-thumb-label">No. 02</div>
+          <div class="card-thumb-title" style="color:#141414;">Editorial<br>Cream</div>
+          <div class="card-thumb-num">2</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Editorial Cream</div>
+          <p class="card-desc">Sfondo carta #F5F1E8, tipografia display grande, separatori tipografici, programmi come lista editoriale. Stile studio creativo.</p>
+          <div class="card-tags">
+            <span class="card-tag">Editorial</span>
+            <span class="card-tag">Cream</span>
+            <span class="card-tag">Minimal</span>
+          </div>
+          <span class="card-link">Apri</span>
+        </div>
+      </a>
+
+      <a href="aspoc-newsletter-3-editorial-bw.html" class="card card-3" target="_blank">
+        <div class="card-thumb">
+          <div class="card-thumb-label">No. 03</div>
+          <div class="card-thumb-title">Editorial<br>B&amp;W</div>
+          <div class="card-thumb-num">3</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Editorial B&amp;W</div>
+          <p class="card-desc">Bianco puro, gerarchia tipografica costruita su numeri e righe, arancio usato solo in 3 punti chirurgici. Mood rivista di design.</p>
+          <div class="card-tags">
+            <span class="card-tag">Magazine</span>
+            <span class="card-tag">B&amp;W</span>
+            <span class="card-tag">Tipografico</span>
+          </div>
+          <span class="card-link">Apri</span>
+        </div>
+      </a>
+
+      <a href="aspoc-newsletter-4-pop.html" class="card card-4" target="_blank">
+        <div class="card-thumb">
+          <div class="card-thumb-label">No. 04</div>
+          <div class="card-thumb-title">Pop<br>Editorial</div>
+          <div class="card-thumb-num">4</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Pop Editorial — Responsive</div>
+          <p class="card-desc">Blocchi colore pieni, illustrazione SVG inline, stats in giallo, programmi su indigo/nero. Mood Liquorice newsletter. Responsive mobile.</p>
+          <div class="card-tags">
+            <span class="card-tag">Pop</span>
+            <span class="card-tag">Responsive</span>
+            <span class="card-tag">Illustrazione</span>
+          </div>
+          <span class="card-link">Apri</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="fl">ASPOC<span> Lab ETS</span></div>
+    <div class="fr">info@aspoc.it · aspoc.it/collabora · Via Balicco 1, 23900 Lecco</div>
+  </footer>
+
+</body>
+</html>
